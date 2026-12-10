@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="theme-color" content="#050505">
+  <meta name="description" content="Portfolio and Sentinel secure access console">
+
+  <title>MAHEN MAHINDARATNE</title>
+
+  <link rel="stylesheet" href="/assets/app.css">
+</head>
+
+<body>
+
+  <div class="bg-image" aria-hidden="true"></div>
+  <div class="bg-shade" aria-hidden="true"></div>
+
+  <main class="shell">
+
+    <header class="dossier-top">
+      <div class="dossier-id">
+        <span class="sigil" aria-hidden="true">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <circle cx="12" cy="12" r="4.2"/>
+            <path d="
+              M12 2v2.2
+              M12 19.8V22
+              M4.93 4.93l1.55 1.55
+              M17.52 17.52l1.55 1.55
+              M2 12h2.2
+              M19.8 12H22
+              M4.93 19.07l1.55-1.55
+              M17.52 6.48l1.55-1.55
+            "/>
+          </svg>
+        </span>
+
+        <div>
+          <div class="kicker" id="site-kicker">
+            SYSTEMS · INFRASTRUCTURE · LINUX
+          </div>
+          <h1 id="site-title">MAHEN MAHINDARATNE // PORTFOLIO</h1>
+        </div>
+      </div>
+
+      <div class="top-controls">
+        <div
+          id="cstatus"
+          class="cstatus ok"
+          aria-live="polite"
+        >
+          Portfolio · Public
+        </div>
+        <button id="mode-toggle" class="btn" type="button">
+          Auth Console
+        </button>
+      </div>
+    </header>
+
+    <div id="cview" aria-live="polite">
+      <div class="auth-upper-left">
+        <div class="auth-box">
+          <section class="cpanel">
+            <div class="brief-line">Initializing</div>
+            <h3>Loading workspace</h3>
+            <p class="muted small">
+              Preparing view…
+            </p>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <footer class="dossier-foot">
+      <span>DEVOPS · PORTFOLIO</span>
+      <span id="clock" class="mono">00:00:00 UTC</span>
+    </footer>
+
+  </main>
+
+  <script src="/assets/live.js" defer></script>
+
+</body>
+</html>
