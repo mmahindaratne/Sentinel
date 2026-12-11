@@ -1,7 +1,8 @@
 # Sentinel
 
 A small, self-contained sign-in engine for Flask. One owner account, password plus optional authenticator-app
-2FA, recovery codes, brute-force lockout, and a tamper-evident audit log.
+2FA, recovery codes, brute-force lockout, and a tamper-evident audit log. It serves a portfolio page with the
+console built in.
 
 ## What it does
 
@@ -29,16 +30,57 @@ Locally it uses SQLite (`.data/sentinel.db`) and in-memory sessions, so no datab
 
 ## The built-in web page
 
-Open **http://127.0.0.1:5000** in a browser. Sentinel serves its own page, so you don't need `curl`:
+Open **http://127.0.0.1:5000** in a browser.
 
-- **Live console:** sign in, enter a 2FA code, set 2FA up or switch it off, read the audit log. It uses the real API.
-- **What just happened:** every action lands in a feed with an *Explain this* button that opens the matching
-  step-by-step walkthrough.
-- **Explainer:** interactive walkthroughs of seven sign-in scenarios, a live 2FA code lab and a tamper-evident log lab.
+- **Portfolio** (default view): profile, skills, projects, a recorded console walkthrough and a Sentinel case study.
+- **Console** (`#console`): sign in, enter a 2FA code, set 2FA up with a QR code or switch it off, and search,
+  filter, page through and export the audit log. It warns before the idle timeout.
+- **Theme:** follows the system light or dark setting until you pick one.
 
-If settings are missing, the page tells you what to fix (local development only; production shows a generic message).
-The page is plain files in `web/`, sent with a strict Content-Security-Policy (no inline scripts or styles).
-Set `SENTINEL_UI=0` to turn it off and run API-only.
+Setup errors are shown in detail only on `localhost`; other hosts see a generic "Console unavailable" card.
+The page is plain files in `web/`, served under `/assets/`, with a strict Content-Security-Policy (no inline scripts
+or styles). Set `SENTINEL_UI=0` to turn it off and run API-only.
+
+The walkthrough (`web/demo.mp4`) was recorded against a stand-in server with sample data. It shows session revoking
+and a password panel, which Sentinel does not provide yet (see below).
+
+### Optional content
+
+| Task | How |
+|---|---|
+| Link previews | Replace `YOUR-DOMAIN` in `web/index.html` |
+| CV and email | Add `web/cv.pdf`, then uncomment the block in `web/index.html` |
+| Latest posts and videos | `python scripts/build_feed.py` writes `web/feed.json` |
+| Build version in the footer | `python scripts/stamp_version.py` writes `web/version.json` |
+
+### Preview without the backend
+
+`python tools/mock_server.py`, then open http://localhost:8765 and sign in with `demo` / `demo-password-123`.
+It is a fake API with no security. Never deploy it.
+
+### Console features waiting on server support
+
+The page has screens for these, hidden until `GET /api/health` returns `features.sessions`, `features.password` or
+`features.passkeys` as `true`. **The endpoints are not implemented.**
+
+| Method and path | Request | Success response |
+|---|---|---|
+| `GET /api/auth/sessions` | | `{sessions: [{id, agent, ip, lastSeen, current}]}` |
+| `POST /api/auth/sessions/revoke` | `{id}` | `{}` |
+| `POST /api/auth/sessions/revoke-all` | | `{}` (ends the current session too) |
+| `POST /api/auth/password` | `{current, new}` | `{csrf}` |
+| `POST /api/auth/passkey/register/options` | `{password}` | `{publicKey}` |
+| `POST /api/auth/passkey/register/verify` | `{credential}` | `{}` |
+| `POST /api/auth/passkey/login/options` | | `{publicKey}` |
+| `POST /api/auth/passkey/login/verify` | `{credential}` | `{csrf}`, and sets the session cookie |
+
+Notes for implementing them:
+
+- A session `id` must not be the cookie token.
+- The password hash lives in an environment variable, so changing it from the page needs somewhere writable to store
+  the hash first.
+- Passkeys need a WebAuthn library, single-use challenges, origin and RP ID checks, and required user verification.
+  Binary fields are base64url.
 
 ## Configuration
 
@@ -96,7 +138,7 @@ as `X-CSRF-Token` on every non-GET request, with `credentials: "same-origin"`.
 3. Deploy. Tables are created on the first request, or run `psql "$DATABASE_URL" -f schema.sql`.
 
 `vercel.json` sends every path to `api/index.py` (which also serves the web page) and bundles the `web/` folder with
-the function.
+the function. Add `tools/` and `.venv/` to `.vercelignore`.
 
 ## Operations
 
@@ -114,15 +156,18 @@ the function.
   paths, but the included tests only exercise the latter.
 - The web page was tested in Chromium against the local server. Serving it on Vercel (the rewrite and bundled
   `web/` folder) has not been tried.
-- The web page can't show a QR code for 2FA. It shows the setup key to type into your authenticator app instead.
+- The current web page was tested in Chromium against `tools/mock_server.py`, not against the Flask app.
+- Passkey screens are untested.
+- Audit search and CSV export cover only the entries `GET /api/auth/audit` returns.
 
 ## Layout
 
 ```
 sentinel/        config, db, kv, security (core), routes_auth, app
-web/             built-in page: index.html, app.css, explainer.js, live.js
+web/             built-in page: index.html, app.css, live.js, theme.js, qrcode.js (MIT), images, demo video
 api/index.py     Vercel entry point
-scripts/         setup_env.py, reset_2fa.py
+scripts/         setup_env.py, reset_2fa.py, build_feed.py, stamp_version.py
+tools/           mock_server.py (local preview only)
 tests/           end-to-end tests
 schema.sql       Postgres schema (also applied automatically)
 ```
