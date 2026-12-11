@@ -910,6 +910,38 @@
     if (el && v && v.commit) el.textContent = "Build " + v.commit + " · " + v.built;
   });
 
+    var privacyOpen = $("privacy-open");
+    var privacyClose = $("privacy-close");
+    var privacyModal = $("privacy-modal");
+
+    if (privacyOpen && privacyModal) {
+      privacyOpen.addEventListener("click", function () {
+        if (typeof privacyModal.showModal === "function") {
+          privacyModal.showModal();
+        } else {
+          privacyModal.setAttribute("open", "");
+        }
+      });
+    }
+
+    if (privacyClose && privacyModal) {
+      privacyClose.addEventListener("click", function () {
+        if (typeof privacyModal.close === "function") {
+          privacyModal.close();
+        } else {
+          privacyModal.removeAttribute("open");
+        }
+      });
+    }
+
+    if (privacyModal) {
+      privacyModal.addEventListener("click", function (e) {
+        if (e.target === privacyModal && typeof privacyModal.close === "function") {
+          privacyModal.close();
+        }
+      });
+    }
+
   render();
   route();
 })();

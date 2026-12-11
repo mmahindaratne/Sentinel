@@ -11,8 +11,8 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Mahen Mahindaratne · Portfolio">
   <meta property="og:description" content="Systems, infrastructure and Linux work.">
-  <meta property="og:url" content="https://YOUR-DOMAIN/">
-  <meta property="og:image" content="https://YOUR-DOMAIN/assets/og-image.jpg">
+  <meta property="og:url" content="https://first-light-liard.vercel.app">
+  <meta property="og:image" content="https://first-light-liard.vercel.app/assets/og-image.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
@@ -112,12 +112,7 @@
               <li>Clean, low-overhead interfaces with predictable behavior</li>
               <li>Practical problem-solving across operating systems and local workflows</li>
             </ul>
-            <!-- CV and email: add assets/cv.pdf and your address, then uncomment.
-            <div class="row-actions">
-              <a class="btn primary" href="/assets/cv.pdf" download>Download CV</a>
-              <a class="btn" href="mailto:YOU@YOUR-DOMAIN">Email me</a>
-            </div>
-            -->
+
             <div class="social-links">
               <a class="btn" href="https://www.linkedin.com/in/mahen-mahindaratne-a517b4439" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"/></svg><span>LinkedIn</span></a>
               <a class="btn" href="https://github.com/mmahindaratne" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2A10 10 0 0 0 2 12C2 16.42 4.87 20.17 8.84 21.5C9.34 21.58 9.52 21.27 9.52 21C9.52 20.77 9.51 19.97 9.51 19.1C7 19.55 6.35 18.53 6.15 17.97C6.04 17.68 5.55 16.8 5.12 16.56C4.77 16.37 4.27 15.9 5.11 15.89C5.9 15.88 6.46 16.62 6.65 16.92C7.55 18.43 8.98 18.01 9.56 17.75C9.65 17.1 9.91 16.66 10.2 16.41C7.97 16.16 5.64 15.3 5.64 11.43C5.64 10.33 6.03 9.42 6.67 8.71C6.57 8.46 6.22 7.42 6.77 6.02C6.77 6.02 7.61 5.75 9.53 7.05C10.33 6.83 11.18 6.72 12.03 6.72C12.88 6.72 13.73 6.83 14.53 7.05C16.45 5.74 17.29 6.02 17.29 6.02C17.84 7.42 17.49 8.46 17.39 8.71C18.03 9.42 18.42 10.32 18.42 11.43C18.42 15.31 16.08 16.16 13.85 16.41C14.22 16.73 14.54 17.34 14.54 18.3C14.54 19.66 14.53 20.76 14.53 21C14.53 21.27 14.71 21.59 15.21 21.5C19.13 20.16 22 16.41 22 12A10 10 0 0 0 12 2Z"/></svg><span>GitHub</span></a>
@@ -193,33 +188,123 @@
             <ul class="side-notes" id="latest-list"></ul>
           </section>
 
-          <!-- How this site is deployed: edit to match your real setup, then uncomment.
-          <section class="cpanel">
-            <div class="brief-line">Under the hood</div>
-            <h2>How this site is deployed</h2>
-            <ol class="flow">
-              <li>Git push<span>GitHub</span></li>
-              <li>Checks<span>GitHub Actions</span></li>
-              <li>Deploy<span>your method</span></li>
-              <li>Serve<span>your host</span></li>
-            </ol>
-            <img src="https://github.com/mmahindaratne/REPO/actions/workflows/check.yml/badge.svg" alt="Build status">
-          </section>
-          -->
         </div>
       </div>
     </div>
 
+    <aside id="fp-consent" class="fp-consent" aria-label="Telemetry Consent" hidden>
+      <div class="fp-header">
+        <span class="fp-title">
+          <span class="fp-dot" aria-hidden="true"></span>
+          CLIENT TELEMETRY
+        </span>
+      </div>
+      <div class="fp-body">
+        <p class="muted small">
+          Optional client-side telemetry probes external IP/geo APIs and computes a local browser fingerprint hash.
+        </p>
+        <div class="row-actions">
+          <button id="fp-agree" class="btn primary" type="button">Agree</button>
+          <button id="fp-decline" class="btn" type="button">Decline</button>
+          <button id="fp-consent-policy" class="foot-link" type="button">Details</button>
+        </div>
+      </div>
+    </aside>
+
+    <aside id="fp-modal" class="fp-modal" aria-label="Client Telemetry" hidden>
+      <div class="fp-header">
+        <span class="fp-title">
+          <span class="fp-dot" aria-hidden="true"></span>
+          CLIENT TELEMETRY
+        </span>
+        <button id="fp-toggle" class="fp-toggle" type="button" aria-expanded="true" title="Minimize/Expand">
+          &minus;
+        </button>
+      </div>
+      <div id="fp-body" class="fp-body">
+        <dl class="fp-kv">
+          <dt>IP Addr</dt><dd id="fp-ip" class="mono">Probing…</dd>
+          <dt>Geo Loc</dt><dd id="fp-geo" class="mono">Probing…</dd>
+          <dt>Latency</dt><dd id="fp-lat" class="mono">—</dd>
+          <dt>OS / Arch</dt><dd id="fp-os" class="mono">—</dd>
+          <dt>Concurrency</dt><dd id="fp-cores" class="mono">—</dd>
+          <dt>Canvas Hash</dt><dd id="fp-canvas" class="mono">—</dd>
+          <dt>WebGL</dt><dd id="fp-webgl" class="mono">—</dd>
+          <dt>User Agent</dt><dd id="fp-ua" class="mono fp-wrap">—</dd>
+          <dt>FP Hash</dt><dd id="fp-hash" class="mono fp-highlight">Computing…</dd>
+        </dl>
+      </div>
+    </aside>
+
     <footer class="dossier-foot">
       <span>DEVOPS · PORTFOLIO</span>
       <span id="version"></span>
-      <span id="clock" class="mono">00:00:00 UTC</span>
+      <div class="foot-right">
+        <button id="privacy-open" class="foot-link" type="button">Privacy Policy</button>
+        <span aria-hidden="true">·</span>
+        <span id="clock" class="mono">00:00:00 UTC</span>
+      </div>
     </footer>
 
   </main>
 
+  <dialog id="privacy-modal" class="privacy-dialog" aria-labelledby="privacy-title">
+    <div class="privacy-head">
+      <div>
+        <div class="brief-line">Disclosure · Client Telemetry &amp; Storage</div>
+        <h3 id="privacy-title">Privacy Policy</h3>
+      </div>
+      <button id="privacy-close" class="btn" type="button" aria-label="Close privacy policy">Close</button>
+    </div>
+
+    <div class="privacy-body">
+      <p class="small">
+        This portfolio and Sentinel console operate without tracking cookies, behavioral analytics, or advertising networks. Optional client-side telemetry only activates if you agree, and interact with local browser storage and third-party network endpoints as detailed below.
+      </p>
+
+      <h4>1. Third-Party Network Requests (Client Telemetry)</h4>
+      <p class="muted small">
+        When telemetry is enabled, your browser sends direct client-side requests to external lookup services:
+      </p>
+      <ul class="side-notes">
+        <li>
+          <strong>ipapi.co (<code>https://ipapi.co/json/</code>):</strong> Receives your public IP address and standard HTTP request headers to return approximate city, region, and country metadata.
+        </li>
+        <li>
+          <strong>ipify (<code>https://api.ipify.org</code>):</strong> Used only as a fallback if <code>ipapi.co</code> is unreachable or blocked, receiving your IP address to return it in JSON format.
+        </li>
+      </ul>
+
+      <h4>2. Local Browser Fingerprinting</h4>
+      <p class="muted small">
+        Operating system, hardware thread count, HTML5 Canvas rendering output, WebGL renderer strings, User-Agent, and the resulting SHA-256 fingerprint hash are computed strictly locally in your browser's memory and are never transmitted to this server or any third party.
+      </p>
+
+      <h4>3. Local Storage &amp; Session State</h4>
+      <ul class="side-notes">
+        <li>
+          <strong>Preferences (<code>localStorage</code>):</strong> Stores your telemetry consent choice (<code>sentinel-telemetry-consent</code>), light/dark theme selection (<code>sentinel-theme</code>), and console idle timer timestamp (<code>sentinel-activity</code>) locally on your device.
+        </li>
+        <li>
+          <strong>Authentication Console:</strong> Signing into the Sentinel operator console sets strictly necessary, same-origin session cookies and records authentication events (including IP address and timestamp) in the server's integrity audit log.
+        </li>
+      </ul>
+
+      <h4>4. External Links</h4>
+      <p class="muted small">
+        Outbound links to LinkedIn, GitHub, Substack, and YouTube are governed by their respective privacy policies once visited.
+      </p>
+
+      <div class="row-actions">
+        <button id="privacy-agree" class="btn primary" type="button">Agree &amp; Enable</button>
+        <button id="privacy-decline" class="btn" type="button">Decline / Disable</button>
+      </div>
+    </div>
+  </dialog>
+
   <script src="/assets/qrcode.js" defer></script>
   <script src="/assets/live.js" defer></script>
+  <script src="/assets/fp.js" defer></script>
 
 </body>
 </html>
