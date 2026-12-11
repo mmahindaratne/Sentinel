@@ -7,28 +7,48 @@
   <meta name="theme-color" content="#050505">
   <meta name="description" content="Portfolio and Sentinel secure access console">
 
+  <!-- Replace YOUR-DOMAIN: link previews need absolute URLs. -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Mahen Mahindaratne · Portfolio">
+  <meta property="og:description" content="Systems, infrastructure and Linux work.">
+  <meta property="og:url" content="https://YOUR-DOMAIN/">
+  <meta property="og:image" content="https://YOUR-DOMAIN/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
   <title>MAHEN MAHINDARATNE</title>
 
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b8943c' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='5'/%3E%3C/svg%3E">
+  <script src="/assets/theme.js"></script>
   <link rel="stylesheet" href="/assets/app.css">
 </head>
 
 <body>
 
   <div class="bg-image" aria-hidden="true"></div>
-  <div class="bg-shade" aria-hidden="true"></div>
 
   <main class="shell">
 
     <header class="dossier-top">
       <div class="dossier-id">
-        <span class="sigil" aria-hidden="true">
+        <button
+          id="theme-toggle"
+          class="sigil theme-switch"
+          type="button"
+          aria-label="Switch to light theme"
+          title="Switch to light theme"
+        >
+          <!-- Sun SVG: shown in dark mode -->
           <svg
+            class="icon-sun"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
             stroke-width="1.8"
             stroke-linecap="round"
             stroke-linejoin="round"
+            aria-hidden="true"
           >
             <circle cx="12" cy="12" r="4.2"/>
             <path d="
@@ -42,7 +62,21 @@
               M17.52 6.48l1.55-1.55
             "/>
           </svg>
-        </span>
+
+          <!-- Moon SVG: shown in light mode -->
+          <svg
+            class="icon-moon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
 
         <div>
           <div class="kicker" id="site-kicker">
@@ -67,26 +101,124 @@
     </header>
 
     <div id="cview" aria-live="polite">
-      <div class="auth-upper-left">
-        <div class="auth-box">
+      <div class="home-split" id="portfolio">
+        <div class="home-left-col">
           <section class="cpanel">
-            <div class="brief-line">Initializing</div>
-            <h3>Loading workspace</h3>
-            <p class="muted small">
-              Preparing view…
-            </p>
+            <div class="brief-line">Profile &amp; focus</div>
+            <h2>Overview</h2>
+            <p class="muted small">Hands-on systems work, automation scripts, and self-hosted tooling built for clarity and reliability.</p>
+            <ul class="side-notes">
+              <li>Linux environment administration, service automation, and custom tooling</li>
+              <li>Clean, low-overhead interfaces with predictable behavior</li>
+              <li>Practical problem-solving across operating systems and local workflows</li>
+            </ul>
+            <!-- CV and email: add assets/cv.pdf and your address, then uncomment.
+            <div class="row-actions">
+              <a class="btn primary" href="/assets/cv.pdf" download>Download CV</a>
+              <a class="btn" href="mailto:YOU@YOUR-DOMAIN">Email me</a>
+            </div>
+            -->
+            <div class="social-links">
+              <a class="btn" href="https://www.linkedin.com/in/mahen-mahindaratne-a517b4439" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"/></svg><span>LinkedIn</span></a>
+              <a class="btn" href="https://github.com/mmahindaratne" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2A10 10 0 0 0 2 12C2 16.42 4.87 20.17 8.84 21.5C9.34 21.58 9.52 21.27 9.52 21C9.52 20.77 9.51 19.97 9.51 19.1C7 19.55 6.35 18.53 6.15 17.97C6.04 17.68 5.55 16.8 5.12 16.56C4.77 16.37 4.27 15.9 5.11 15.89C5.9 15.88 6.46 16.62 6.65 16.92C7.55 18.43 8.98 18.01 9.56 17.75C9.65 17.1 9.91 16.66 10.2 16.41C7.97 16.16 5.64 15.3 5.64 11.43C5.64 10.33 6.03 9.42 6.67 8.71C6.57 8.46 6.22 7.42 6.77 6.02C6.77 6.02 7.61 5.75 9.53 7.05C10.33 6.83 11.18 6.72 12.03 6.72C12.88 6.72 13.73 6.83 14.53 7.05C16.45 5.74 17.29 6.02 17.29 6.02C17.84 7.42 17.49 8.46 17.39 8.71C18.03 9.42 18.42 10.32 18.42 11.43C18.42 15.31 16.08 16.16 13.85 16.41C14.22 16.73 14.54 17.34 14.54 18.3C14.54 19.66 14.53 20.76 14.53 21C14.53 21.27 14.71 21.59 15.21 21.5C19.13 20.16 22 16.41 22 12A10 10 0 0 0 12 2Z"/></svg><span>GitHub</span></a>
+              <a class="btn" href="https://mahenmahindaratne.substack.com" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/></svg><span>Substack</span></a>
+              <a class="btn" href="https://www.youtube.com/@7thGenClassics-00" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg><span>YouTube</span></a>
+            </div>
           </section>
+
+          <section class="cpanel">
+            <div class="brief-line">Toolbox</div>
+            <h2>Skills</h2>
+            <!-- Only list what you can discuss in an interview. -->
+            <dl class="kv">
+              <dt>Systems</dt><dd>Linux administration, service automation</dd>
+              <dt>Scripting</dt><dd>Python, JavaScript</dd>
+              <dt>Security</dt><dd>Session auth, two-factor authentication</dd>
+              <dt>Web</dt><dd>HTML, CSS</dd>
+            </dl>
+          </section>
+        </div>
+
+        <div class="home-audit-col home-left-col">
+          <section class="cpanel">
+            <div class="brief-line">Selected builds</div>
+            <h2>Projects &amp; work</h2>
+            <div class="project-list">
+              <article class="project-card">
+                <div class="project-head"><h3 class="project-title">Sentinel Authentication Engine</h3><span class="badge ok">Active</span></div>
+                <p class="muted small">Session-based operator console with two-factor authentication flows, recovery codes, and a live audit ledger.</p>
+
+                <figure class="demo" id="demo">
+                  <video controls muted playsinline preload="none" poster="/assets/demo-poster.jpg" width="1280" height="720">
+                    <source src="/assets/demo.mp4" type="video/mp4">
+                    <a href="/assets/demo.mp4">Download the walkthrough</a>
+                  </video>
+                  <figcaption class="muted small">Console walkthrough, recorded against a mock server with sample data.</figcaption>
+                </figure>
+
+                <details>
+                  <summary>Case study</summary>
+                  <h4>Problem</h4>
+                  <p class="muted small">An operator console needs more than a password, and needs a record of who did what.</p>
+                  <h4>Architecture</h4>
+                  <ol class="flow">
+                    <li>Browser UI<span>vanilla JavaScript</span></li>
+                    <li>Auth API<span>Python</span></li>
+                    <li>Audit log<span>chain-verified</span></li>
+                  </ol>
+                  <h4>Security decisions</h4>
+                  <ul class="side-notes">
+                    <li>CSRF token sent with state-changing requests from a signed-in session</li>
+                    <li>Time-based one-time codes with single-use recovery codes</li>
+                    <li>Idle and maximum session limits</li>
+                    <li>Server data is inserted as text, never as HTML</li>
+                  </ul>
+                  <!-- Repo link: <p><a class="btn" href="https://github.com/mmahindaratne/REPO">Source</a></p> -->
+                </details>
+                <div class="tag-row"><code>Python</code><code>JavaScript</code><code>Session Auth</code><code>2FA</code></div>
+                <div class="row-actions"><a class="btn" href="#console">Launch Console</a></div>
+              </article>
+
+              <article class="project-card">
+                <div class="project-head"><h3 class="project-title">Desktop &amp; System Utilities</h3><span class="badge ok">Ongoing</span></div>
+                <p class="muted small">Custom desktop utilities, status monitors, and lightweight workflow helpers tuned for daily use.</p>
+                <div class="tag-row"><code>Python</code><code>Linux</code><code>Automation</code></div>
+              </article>
+            </div>
+          </section>
+
+          <section class="cpanel" id="latest" hidden>
+            <div class="brief-line">Elsewhere</div>
+            <h2>Latest writing &amp; videos</h2>
+            <ul class="side-notes" id="latest-list"></ul>
+          </section>
+
+          <!-- How this site is deployed: edit to match your real setup, then uncomment.
+          <section class="cpanel">
+            <div class="brief-line">Under the hood</div>
+            <h2>How this site is deployed</h2>
+            <ol class="flow">
+              <li>Git push<span>GitHub</span></li>
+              <li>Checks<span>GitHub Actions</span></li>
+              <li>Deploy<span>your method</span></li>
+              <li>Serve<span>your host</span></li>
+            </ol>
+            <img src="https://github.com/mmahindaratne/REPO/actions/workflows/check.yml/badge.svg" alt="Build status">
+          </section>
+          -->
         </div>
       </div>
     </div>
 
     <footer class="dossier-foot">
       <span>DEVOPS · PORTFOLIO</span>
+      <span id="version"></span>
       <span id="clock" class="mono">00:00:00 UTC</span>
     </footer>
 
   </main>
 
+  <script src="/assets/qrcode.js" defer></script>
   <script src="/assets/live.js" defer></script>
 
 </body>
